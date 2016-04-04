@@ -52,8 +52,9 @@ activejavademo.Model. No method is needed to override.Let, the Class is Sample.
 
 Model class:
 
-@DBSettings(databaseName="test")
-public class Test extends Model{
+'@DBSettings(databaseName="test")'
+'public class Test extends Model'
+'{'
     
     public int a;
     public int b;
