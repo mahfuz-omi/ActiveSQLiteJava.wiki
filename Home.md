@@ -45,3 +45,5 @@ activejavademo.Model. No method is needed to override.Let, the Class is Sample.
    `Sample sample = (Sample)data;`
    `// do anything with sample`
 `}`
+
+   14) Primary Key is maintained by the library itself. Every Model class is a table in SQLite and having a primary key name ID which is INTEGER and auto incremented.So, it is not expected to have a field named ID in a Model class.
