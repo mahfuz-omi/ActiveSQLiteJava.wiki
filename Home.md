@@ -47,3 +47,56 @@ activejavademo.Model. No method is needed to override.Let, the Class is Sample.
 `}`
 
    14) Primary Key is maintained by the library itself. Every Model class is a table in SQLite and having a primary key name ID which is INT and auto incremented.So, it is not expected to have a field named ID in a Model class.
+
+### Sample code
+
+Model class:
+
+`@DBSettings(databaseName="test")`
+`public class Test extends Model{`
+    
+    `public int a;`
+    `public int b;`
+    `int d;`
+    `private int c;`
+    `public Test()`
+    `{`
+        `this.a = 0;`
+        `this.b = 1;`
+        `this.c = 2;`
+        `this.d = 3;`
+    `}`
+
+    `public void setA(int a) {`
+        `this.a = a;`
+    `}`
+
+    `public void setB(int b) {`
+        `this.b = b;`
+    `}`
+
+    `public void setD(int d) {`
+        `this.d = d;`
+    `}`
+
+    `public void setC(int c) {`
+        `this.c = c;`
+    `}`
+    
+`}`
+
+client program:
+
+        `Test test = new Test();`
+        `test.save();`
+        `List<Object> datas = new Select("b").from(Test.class).where(new String[]{"a"},new String[]    {"5"}).limit(1).execute();`
+        `for(Object data:datas)`
+        `{`
+            `Test t = (Test)data;`
+            `System.out.println(t.a);`
+            `System.out.println(t.b);`
+            `System.out.println(t.d);`
+        `}`
+
+output: test.db will be created on the project root directory. This code will show the desired output.
+
